@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+const title = 'About Us | Heat Pump Replacement Huntersville NC';
+const description = 'Learn about our local Huntersville heat pump team. We focus on proper sizing, quality installation, and clear communication.';
+const phone = '(704) 555-0147';
+const phoneLink = 'tel:+17045550147';
+---
+<BaseLayout title={title} description={description}>
+  <section class="page-hero"><div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / <span>About</span></nav>
+    <h1>About Heat Pump Replacement Huntersville NC</h1>
+    <p>Local heat pump service built on careful evaluation and lasting installations.</p>
+  </div></section>
+  <section class="section"><div class="container" style="max-width:800px;">
+    <p>Heat Pump Replacement Huntersville NC helps homeowners stay comfortable with properly sized heat pumps, reliable repairs, and straightforward maintenance. We serve Huntersville, Cornelius, Davidson, and surrounding North Carolina communities.</p>
+    <p>Our approach is simple: evaluate the home and existing equipment, explain options clearly, and complete work that matches your comfort goals and budget. Whether you need a full replacement or a targeted repair, we aim to make the process transparent and respectful of your home.</p>
+    <h2>What Guides Our Work</h2>
+    <ul>
+      <li><strong>Right-sized systems</strong> — Capacity matched to the home for efficiency and comfort.</li>
+      <li><strong>Honest recommendations</strong> — Repair when it makes sense; replace when it does not.</li>
+      <li><strong>Clear communication</strong> — You understand findings, options, and cost before work begins.</li>
+      <li><strong>Local focus</strong> — We serve Huntersville and nearby North Carolina communities.</li>
+    </ul>
+    <h2>Service Area</h2>
+    <p>We serve Huntersville, Cornelius, Davidson, Mooresville, North Charlotte, Concord, Denver, Kannapolis, and nearby communities. If you are unsure whether we cover your address, <a href="/contact/">contact us</a>.</p>
+    <p><a href={phoneLink} class="btn btn-primary">Call {phone}</a> <a href="/contact/" class="btn btn-outline" style="margin-left:0.75rem;">Send a Message</a></p>
+  </div></section>
+</BaseLayout>

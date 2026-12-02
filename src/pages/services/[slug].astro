@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { services, getServiceBySlug } from '../../data/services';
+export function getStaticPaths() { return services.map((s) => ({ params: { slug: s.slug } })); }
+const { slug } = Astro.params;
+const service = getServiceBySlug(slug!);
+if (!service) { return Astro.redirect('/404'); }
+const title = `${service.title} in Huntersville NC | Heat Pump Replacement Huntersville NC`;
+const description = `${service.shortDesc} Serving Huntersville, Cornelius, Davidson, and nearby communities.`;
+const phone = '(704) 555-0147';
+const phoneLink = 'tel:+17045550147';
+---
+<BaseLayout title={title} description={description}>
+  <section class="page-hero"><div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/services/">Services</a> / <span>{service.title}</span></nav>
+    <h1>{service.title}</h1><p>{service.shortDesc}</p>
+  </div></section>
+  <section class="section"><div class="container" style="max-width:800px;">
+    <p>{service.intro}</p>
+    <p><a href={phoneLink} class="btn btn-primary">Call {phone}</a> <a href="/contact/" class="btn btn-outline" style="margin-left:0.75rem;">Request Evaluation</a></p>
+  </div></section>
+  <section class="section section-alt"><div class="container">
+    <h2 class="section-title">How the Process Works</h2>
+    <div class="process-steps">{service.process.map((step) => (<div class="process-step"><p class="mb-0">{step}</p></div>))}</div>
+  </div></section>
+  <section class="section"><div class="container" style="max-width:800px;">
+    <h2>Typical Price Range</h2>
+    <p>{service.priceRange}</p>
+    <p style="color:var(--color-muted);font-size:0.95rem;">Final cost depends on system size, efficiency, and installation factors. We provide clear pricing before work begins.</p>
+  </div></section>
+  <section class="section section-alt"><div class="container" style="max-width:800px;">
+    <h2 class="section-title">Frequently Asked Questions</h2>
+    <div class="faq-list">{service.faqs.map((faq) => (<details><summary>{faq.q}</summary><p>{faq.a}</p></details>))}</div>
+  </div></section>
+  <section class="section"><div class="container">
+    <div class="cta-banner">
+      <h2>Ready for {service.title}?</h2>
+      <p>Call or send a message to schedule service in the Huntersville area.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;">
+        <a href={phoneLink} class="btn btn-primary" style="background:white;color:var(--color-secondary);">Call {phone}</a>
+        <a href="/contact/" class="btn btn-outline" style="border-color:white;color:white;">Contact Form</a>
+      </div>
+    </div>
+  </div></section>
+</BaseLayout>

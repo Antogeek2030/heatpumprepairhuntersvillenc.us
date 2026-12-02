@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { areas } from '../../data/areas';
+const title = 'Heat Pump Service Areas | Huntersville NC & Nearby';
+const description = 'Heat pump replacement and service across Huntersville, Cornelius, Davidson, Mooresville, North Charlotte, Concord, Denver NC, and Kannapolis.';
+---
+<BaseLayout title={title} description={description}>
+  <section class="page-hero"><div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / <span>Service Areas</span></nav>
+    <h1>Areas We Serve</h1>
+    <p>Professional heat pump service throughout the greater Huntersville, NC region.</p>
+  </div></section>
+  <section class="section"><div class="container">
+    <div class="card-grid">
+      {areas.map((a) => (
+        <article class="card">
+          <h2 style="font-size:1.2rem;"><a href={`/service-areas/${a.slug}/`}>{a.name}</a></h2>
+          <p>{a.intro.slice(0, 140)}…</p>
+          <a href={`/service-areas/${a.slug}/`} class="btn btn-outline" style="padding:0.5rem 1rem;font-size:0.9rem;">Service details</a>
+        </article>
+      ))}
+    </div>
+  </div></section>
+  <section class="section section-alt"><div class="container">
+    <div class="cta-banner">
+      <h2>Don't See Your Community?</h2>
+      <p>We serve many areas around Huntersville. Contact us to confirm coverage for your address.</p>
+      <a href="/contact/" class="btn btn-primary" style="background:white;color:var(--color-secondary);">Ask About Service</a>
+    </div>
+  </div></section>
+</BaseLayout>

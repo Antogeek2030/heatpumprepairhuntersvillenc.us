@@ -1,0 +1,129 @@
+---
+import '../styles/global.css';
+interface Props { title: string; description: string; canonical?: string; ogImage?: string; }
+const { title, description, canonical = Astro.url.href, ogImage = 'https://heatpumpreplacementhuntersvillenc.us/og-default.jpg' } = Astro.props;
+const siteName = 'Heat Pump Replacement Huntersville NC';
+const phone = '(704) 555-0147';
+const phoneLink = 'tel:+17045550147';
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:image" content={ogImage} />
+  <meta property="og:site_name" content={siteName} />
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={ogImage} />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="generator" content={Astro.generator} />
+  <meta name="theme-color" content="#0369a1" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="logo" aria-label="Heat Pump Replacement Huntersville NC home">Heat<span>Pump</span>Huntersville</a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="/">Home</a>
+        <div class="dropdown">
+          <button class="dropdown-toggle" aria-expanded="false" aria-haspopup="true">Services
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+          </button>
+          <div class="dropdown-menu" role="menu">
+            <a href="/services/" role="menuitem">All Services</a>
+            <a href="/services/heat-pump-replacement/" role="menuitem">Heat Pump Replacement</a>
+            <a href="/services/heat-pump-installation/" role="menuitem">Heat Pump Installation</a>
+            <a href="/services/heat-pump-repair/" role="menuitem">Heat Pump Repair</a>
+            <a href="/services/ductless-mini-split-installation/" role="menuitem">Ductless Mini-Splits</a>
+            <a href="/services/hvac-system-tune-up/" role="menuitem">System Tune-Up</a>
+            <a href="/services/" role="menuitem">View all services →</a>
+          </div>
+        </div>
+        <a href="/service-areas/">Service Areas</a>
+        <a href="/about/">About</a>
+        <a href="/blog/">Blog</a>
+        <a href="/contact/">Contact</a>
+      </nav>
+      <a href={phoneLink} class="btn btn-primary header-cta" aria-label="Call us now">{phone}</a>
+      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" id="menu-toggle"><span></span><span></span><span></span></button>
+    </div>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
+      <a href="/">Home</a>
+      <a href="/services/">Services</a>
+      <div class="mobile-dropdown">
+        <a href="/services/heat-pump-replacement/">Heat Pump Replacement</a>
+        <a href="/services/heat-pump-installation/">Heat Pump Installation</a>
+        <a href="/services/heat-pump-repair/">Heat Pump Repair</a>
+        <a href="/services/ductless-mini-split-installation/">Ductless Mini-Splits</a>
+        <a href="/services/hvac-system-tune-up/">System Tune-Up</a>
+      </div>
+      <a href="/service-areas/">Service Areas</a>
+      <a href="/about/">About</a>
+      <a href="/blog/">Blog</a>
+      <a href="/contact/">Contact</a>
+      <a href={phoneLink} class="btn btn-primary" style="margin-top:1rem;">{phone}</a>
+    </nav>
+  </header>
+  <main id="main-content"><slot /></main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>Heat Pump Replacement Huntersville NC</h3>
+          <p style="margin-bottom:0.75rem;">Professional heat pump replacement, installation, and repair for Huntersville, Cornelius, Davidson, and surrounding North Carolina communities.</p>
+          <p style="margin:0;"><strong style="color:white;">14919 N Old Statesville Rd</strong><br />Huntersville, NC 28078<br /><a href={phoneLink}>{phone}</a></p>
+        </div>
+        <div>
+          <h3>Services</h3>
+          <a href="/services/heat-pump-replacement/">Heat Pump Replacement</a>
+          <a href="/services/heat-pump-installation/">Heat Pump Installation</a>
+          <a href="/services/heat-pump-repair/">Heat Pump Repair</a>
+          <a href="/services/ductless-mini-split-installation/">Ductless Mini-Splits</a>
+          <a href="/services/hvac-system-tune-up/">System Tune-Up</a>
+          <a href="/services/">All Services</a>
+        </div>
+        <div>
+          <h3>Service Areas</h3>
+          <a href="/service-areas/huntersville/">Huntersville</a>
+          <a href="/service-areas/cornelius/">Cornelius</a>
+          <a href="/service-areas/davidson/">Davidson</a>
+          <a href="/service-areas/mooresville/">Mooresville</a>
+          <a href="/service-areas/north-charlotte/">North Charlotte</a>
+          <a href="/service-areas/">All Areas</a>
+        </div>
+        <div>
+          <h3>Company</h3>
+          <a href="/about/">About Us</a>
+          <a href="/contact/">Contact</a>
+          <a href="/blog/">Blog</a>
+          <a href="/privacy/">Privacy Policy</a>
+          <a href="/terms/">Terms of Service</a>
+        </div>
+      </div>
+      <div class="footer-bottom"><p>&copy; {new Date().getFullYear()} Heat Pump Replacement Huntersville NC. All rights reserved.</p></div>
+    </div>
+  </footer>
+  <a href={phoneLink} class="btn btn-accent sticky-call" aria-label="Call now for heat pump service">📞 Call Now</a>
+  <script>
+    const toggle = document.getElementById('menu-toggle');
+    const mobileNav = document.getElementById('mobile-nav');
+    if (toggle && mobileNav) {
+      toggle.addEventListener('click', () => {
+        const open = mobileNav.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    }
+  </script>
+</body>
+</html>

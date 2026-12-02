@@ -1,0 +1,72 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { services } from '../data/services';
+const title = 'Heat Pump Replacement Huntersville NC | Installation & Repair';
+const description = 'Professional heat pump replacement in Huntersville, NC. Installation, repair, ductless mini-splits, and tune-ups. Call for an evaluation.';
+const featured = services.slice(0, 6);
+const phone = '(704) 555-0147';
+const phoneLink = 'tel:+17045550147';
+---
+<BaseLayout title={title} description={description}>
+  <section class="hero">
+    <div class="container">
+      <h1>Heat Pump Replacement in Huntersville, NC</h1>
+      <p>Efficient heating and cooling with properly sized heat pumps. Replacement, installation, repair, and maintenance for Huntersville, Cornelius, Davidson, and nearby communities.</p>
+      <div class="hero-actions">
+        <a href={phoneLink} class="btn btn-primary">Call {phone}</a>
+        <a href="/contact/" class="btn btn-outline">Request Evaluation</a>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Heat Pump & HVAC Services</h2>
+      <p class="section-subtitle">From full replacement to repairs, ductless systems, and seasonal tune-ups.</p>
+      <div class="card-grid">
+        {featured.map((s) => (
+          <article class="card">
+            <h3><a href={`/services/${s.slug}/`}>{s.title}</a></h3>
+            <p>{s.shortDesc}</p>
+            <a href={`/services/${s.slug}/`} class="btn btn-outline" style="padding:0.5rem 1rem;font-size:0.9rem;">Learn more</a>
+          </article>
+        ))}
+      </div>
+      <p class="text-center" style="margin-top:2rem;"><a href="/services/" class="btn btn-primary">View All Services</a></p>
+    </div>
+  </section>
+  <section class="section section-alt">
+    <div class="container">
+      <h2 class="section-title">Why Homeowners Call Us</h2>
+      <p class="section-subtitle">Straightforward heat pump service focused on comfort, efficiency, and clear communication.</p>
+      <div class="trust-grid">
+        <div class="trust-item"><div class="icon" aria-hidden="true">❄️</div><h3>Year-Round Comfort</h3><p>Heat pumps that heat and cool for North Carolina seasons.</p></div>
+        <div class="trust-item"><div class="icon" aria-hidden="true">🏠</div><h3>Local Service</h3><p>Serving Huntersville, Cornelius, Davidson, and nearby communities.</p></div>
+        <div class="trust-item"><div class="icon" aria-hidden="true">⚙️</div><h3>Right-Sized Systems</h3><p>Proper capacity and airflow for efficient, even comfort.</p></div>
+        <div class="trust-item"><div class="icon" aria-hidden="true">📋</div><h3>Clear Estimates</h3><p>Written pricing explained upfront so you know what to expect.</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">What Customers Say</h2>
+      <p class="section-subtitle">Feedback from homeowners we have helped with heat pump projects.</p>
+      <div class="review-grid">
+        <div class="review-card"><div class="stars" aria-label="5 stars">★★★★★</div><blockquote>“Replaced our aging heat pump and the house stays comfortable with lower energy use. Professional from estimate to finish.”</blockquote><cite>— Homeowner in Huntersville</cite></div>
+        <div class="review-card"><div class="stars" aria-label="5 stars">★★★★★</div><blockquote>“Honest about repair versus replacement. We chose repair and it has held up through the season.”</blockquote><cite>— Resident in Cornelius</cite></div>
+        <div class="review-card"><div class="stars" aria-label="5 stars">★★★★★</div><blockquote>“Ductless system for our bonus room was installed cleanly and works great. Clear explanation of options.”</blockquote><cite>— Customer in Davidson</cite></div>
+      </div>
+    </div>
+  </section>
+  <section class="section section-alt">
+    <div class="container">
+      <div class="cta-banner">
+        <h2>Ready for a Heat Pump Evaluation?</h2>
+        <p>Call or send a message describing your system and comfort goals. We will help you take the next step.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;">
+          <a href={phoneLink} class="btn btn-primary" style="background:white;color:var(--color-secondary);">Call {phone}</a>
+          <a href="/contact/" class="btn btn-outline" style="border-color:white;color:white;">Contact Form</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
